@@ -1,0 +1,43 @@
+{% extends "base.html.twig" %}
+
+{% block body %}
+    <h1>{{ wargame.level }}</h1>
+
+    <p>
+        <a href="{{ wargame.source }}" target="_blank" rel="noopener noreferrer">Challenge page</a>
+    </p>
+
+    <section>
+        <h2>Access</h2>
+        <ul>
+            <li>Host: {{ wargame.accessDetails.host }}</li>
+            <li>Port: {{ wargame.accessDetails.port }}</li>
+            <li>User: {{ wargame.accessDetails.user ?? "n/a" }}</li>
+            <li>Password: {{ wargame.accessDetails.password ?? "n/a" }}</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Notes</h2>
+        <form method="post">
+            <div style="margin-bottom: 0.5rem;">
+                <label for="password">Password for SSH Access to this level</label><br/>
+                <input id="password" name="password" type="text" value="{{ wargame.accessDetails.password ?? '' }}" style="width: 100%;" />
+            </div>
+            <div>
+                <label for="notes">What did you learn on this level?</label><br/>
+                <textarea id="notes" name="notes" rows="10" style="width: 100%;">{{ wargame.notes }}</textarea>
+            </div>
+            <div style="margin-top: 0.5rem;">
+                <button type="submit">Save notes</button>
+            </div>
+        </form>
+    </section>
+
+    <section>
+        <h2>Export</h2>
+        <ul>
+            <li><a href="{{ path('export_wargame', { id: wargame.id, format: 'md' }) }}">Download Markdown</a></li>
+        </ul>
+    </section>
+{% endblock %}

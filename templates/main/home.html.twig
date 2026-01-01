@@ -1,0 +1,33 @@
+{% extends "base.html.twig" %}
+
+{% block body %}
+
+<h1>War Games</h1>
+<p>
+    Export all progress:
+    <a href="{{ path('export_all_wargames', { format: 'md' }) }}">Markdown</a> |
+    <span style="color: #888;">PDF (removed)</span>
+</p>
+{% for wargameCategory, wargames in wargameCategories %}
+    <h2>{{ wargameCategory }}</h2>
+    <hr/>
+    {% for wargame in wargames %}
+        <div style="margin-bottom: 1rem;">
+            <strong>
+                <a href="{{ path('get_wargame_page', { id: wargame.id }) }}">{{ wargame.level }}</a>
+            </strong>
+            <div>Host: {{ wargame.accessDetails.host }} • Port: {{ wargame.accessDetails.port }}</div>
+            <div>User: {{ wargame.accessDetails.user ?? "n/a" }}</div>
+            <div>
+                {% if wargame.notes is not empty %}
+                    Notes saved
+                {% else %}
+                    No notes yet
+                {% endif %}
+            </div>
+        </div>
+        <hr />
+    {% endfor %}
+{% endfor %}
+
+{% endblock %}
